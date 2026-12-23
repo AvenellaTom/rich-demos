@@ -395,7 +395,7 @@
   };
 
   pages['landing-pages'] = m => {
-    const L = T.leads[m], started = Math.round(L / (S.comp[m] / 100));
+    const L = T.leads[m], started = Math.round(L / (S.comp[m] / 100) * (2150 * S.comp[J] / 100 / T.leads[J]));
     const drop = [['Saw the form', Math.round(started * 4500 / 2150)], ['Started it', started], ['Gave a phone number', Math.round(started * 1010 / 2150)], ['Submitted', L]];
     const cf = cpl[m] / cpl[J], vf = T.leads[m] / T.leads[J], kf = S.conv[m] / S.conv[J], bf = S.bounce[m] / S.bounce[J];
     return hero(`Landing pages ${m ? 'now ' : ''}convert at ${F.p1(S.conv[m])}`, 'Where visitors come from, where they drop out, and which version of the page wins.', F.p1(S.conv[m]))

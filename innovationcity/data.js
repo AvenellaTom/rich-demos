@@ -138,7 +138,7 @@ window.IC = (() => {
     { t: 'WhatsApp button', b: 'Shown on mobile', ch: '+12%', s: 'Live' },
     { t: 'Pricing table', b: 'Above the form', ch: 'Too early', s: 'Running' },
   ];
-  const journeys = [['Search ad, licence page, form', 41], ['Video ad, retargeting ad, form', 26], ['Blog article, pricing, form', 12]];
+  const journeys = [['Search ad, licence page, form', 41], ['Video ad, retargeting ad, form', 26], ['Blog article, pricing, form', 12], ['Every other route', 21]];
   const tracking = ['GA4 and GTM', 'Google Ads', 'Meta Pixel and Conversions API', 'LinkedIn', 'TikTok', 'YouTube', 'X', 'ChatGPT Ads'];
   const sla = [['Urgent campaign request', 'urgent', 4, 'hrs'], ['Ad creative', 2.4, 3, 'days'], ['Short video', 4.3, 5, 'days'], ['Amends', 0.8, 1, 'days']];
   const nextSteps = [

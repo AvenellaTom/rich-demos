@@ -59,7 +59,7 @@ button,select{font:inherit;color:inherit}
 
 /* page */
 main{padding-block:26px 40px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.hero{padding-bottom:4px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
 .hero h1{font:800 clamp(24px,3.3vw,40px)/1.1 var(--head);margin:0;letter-spacing:-.01em;text-transform:uppercase}
 .g{background:linear-gradient(90deg,#6CBED7,#7A7FBE 55%,#5858A6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin:0;color:var(--muted);font-size:15px;font-weight:400;max-width:52ch}
