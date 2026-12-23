@@ -104,11 +104,12 @@
   function kpis(list) {
     return `<section class="kpis" id="${st.tab}-kpis">${list.map(k => `
       <div class="kpi${k.lead ? ' lead' : ''}">
-        <div class="l">${esc(k.l)}</div>
-        <div class="v" id="k-${k.id}" data-to="${k.vals[st.m]}" data-f="${k.f}">${F[k.f](k.vals[st.m])}</div>
+        <div class="l" title="${esc(k.l)}">${esc(k.l)}</div>
+        <div class="v" id="k-${k.id}" data-to="${k.vals[st.m]}" data-f="${k.f}">${vh(F[k.f](k.vals[st.m]))}</div>
         <div class="d">${k.note || delta(k.vals, st.m, k.good)}</div>
       </div>`).join('')}</section>`;
   }
+  const vh = t => esc(t).replace(/^AED /, '<small>AED</small> ').replace(/ (hrs|s)$/, ' <small>$1</small>').replace(/\/10$/, '<small>/10</small>');
   const hero = (h, p, acc) => {
     const label = TABS.find(t => t[0] === st.tab)[1];
     const H = acc && h.includes(acc) ? esc(h).replace(esc(acc), `<span class="g">${esc(acc)}</span>`) : esc(h);
@@ -122,7 +123,7 @@
   function hbars(rows, o = {}) {
     const max = Math.max(...rows.map(r => r.v || 0)) || 1;
     return `<div class="hb">${rows.map(r => `<div class="row"${r.p ? ` data-p="${esc(r.p)}"` : ''} data-tip="${esc(r.tip || '')}">
-      <span class="name"${r.ar ? ' dir="rtl"' : ''}>${esc(r.n)}</span>
+      <span class="name" title="${esc(r.n)}"${r.ar ? ' dir="rtl"' : ''}>${esc(r.n)}</span>
       <span class="track"><span class="fill ${o.cls || ''}" data-w="${(r.v || 0) / max * 100}"></span></span>
       <span class="val">${r.vt !== undefined ? esc(r.vt) : esc((o.f || F.int)(r.v))}</span></div>`).join('')}</div>`;
   }
@@ -208,11 +209,11 @@
     const cell = (c, row) => {
       const v = row[c.k];
       const html = c.f ? c.f(v, row) : esc(v);
-      return `<td class="${c.n ? 'n' : ''}"${row.ar && c.k === o.arKey ? ' dir="rtl"' : ''}>${html}</td>`;
+      return `<td class="${c.n ? 'n' : ''}" data-l="${esc(c.l)}">${html}</td>`;
     };
     const body = r.map(row => `<tr${o.pKey && row[o.pKey] ? ` data-p="${esc(row[o.pKey])}"` : ''}${row.hl ? ' class="hl"' : ''}>${cols.map(c => cell(c, row)).join('')}</tr>`).join('');
     const tot = o.total ? `<tr class="tot">${cols.map(c => cell(c, o.total)).join('')}</tr>` : '';
-    return `<table class="${o.stack === false ? '' : 'stack'}"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>`;
+    return `<table class="${o.stack === false ? '' : 'stack'}${cols.length >= 7 ? ' wide' : ''}"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>`;
   }
   const cpoCell = v => v === null ? '<span class="muted">None yet</span>' : F.aed(v);
   const tick = t => `<span class="ok">✓ ${esc(t)}</span>`;
@@ -242,7 +243,10 @@
       ])
       + grid(
         panel('ov-funnel', 'c4', 'Lead to licence', 'Share of the step before, from Salesforce',
-          `<div class="funnel">${funnel.map(f => `<div class="col" data-tip="${esc(f[0] + '|' + F.int(f[1]) + ', ' + f[2] + ' of the step before')}"><span class="num">${F.int(f[1])}</span><span class="bar" data-h="${f[1] / T.leads[m] * 100}"></span><span class="cap"><b>${f[0]}</b>${f[2]}</span></div>`).join('')}</div>`)
+          `<div class="fun">${funnel.map((f, i) => `<div class="frow" data-tip="${esc(f[0] + '|' + F.int(f[1]) + (i ? ', ' + f[2] + ' of the step before' : ''))}">
+            <div class="fhd"><span>${f[0]}</span><b>${F.int(f[1])}</b></div>
+            <span class="track"><span class="fill f${i}" data-w="${f[1] / T.leads[m] * 100}"></span></span>
+            <span class="fpc">${i ? f[2] + ' of the step before' : 'All leads this month'}</span></div>`).join('')}</div>`)
         + panel('ov-cpl', 'c4', 'Cost per lead', 'AED, all platforms', lineSvg('lc-cpl', cpl.slice(0, m + 1), F.aed, 'teal'))
         + panel('ov-cpo', 'c4', 'Cost per opportunity', 'AED, all platforms', lineSvg('lc-cpo', cpo.slice(0, m + 1), F.aed, 'teal'))
         + panel('ov-leads', 'c4', 'Leads by platform', 'Ranked by volume', hbars(rows.slice().sort((a, b) => b.leads - a.leads).map(r => ({ n: r.p, p: r.p, v: r.leads, tip: `${r.p}|${r.leads} leads at ${F.aed(r.cpl)} each` }))))
@@ -310,7 +314,7 @@
       + grid(
         panel('lq-status', 'c4', 'Lead status in Salesforce', `${T.leads[m]} leads this month`, donut(status))
         + panel('lq-disq', 'c4', 'Why leads were disqualified', `${disqTotal} leads. This feeds next week's targeting.`, hbars(D.disq.map((d, i) => ({ n: d[0], v: dq[i], tip: `${d[0]}|${dq[i]} leads` })), { cls: 'alt' }))
-        + panel('lq-rate', 'c4', 'Lead to opportunity rate', 'All platforms', lineSvg('lc-l2o', l2o.slice(0, m + 1), F.p1, 'teal'))
+        + panel('lq-rate', 'c4 md12', 'Lead to opportunity rate', 'All platforms', lineSvg('lc-l2o', l2o.slice(0, m + 1), F.p1, 'teal'))
         + panel('lq-platform', 'c7', 'Quality by platform', 'A low cost per lead can hide a high cost per opportunity', table('t-q', [
           { k: 'p', l: 'Platform' }, { k: 'cpl', l: 'CPL', f: F.aed, n: 1 }, { k: 'q', l: 'Qualified rate', f: F.p0, n: 1 }, { k: 'opps', l: 'Opportunities', f: F.int, n: 1 },
           { k: 'cpo', l: 'CPO', f: cpoCell, n: 1 }, { k: 'lic', l: 'Licences', f: F.int, n: 1 },
@@ -462,11 +466,11 @@
       const to = +el.dataset.to, f = F[el.dataset.f];
       const from = prevVals.has(el.id) ? prevVals.get(el.id) : to * 0.6;
       prevVals.set(el.id, to);
-      if (reduce || from === to) { el.textContent = f(to); return; }
+      if (reduce || from === to) { el.innerHTML = vh(f(to)); return; }
       const t0 = performance.now(), dur = 900;
       const step = now => {
         const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = f(from + (to - from) * e);
+        el.innerHTML = vh(f(from + (to - from) * e));
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
