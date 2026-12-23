@@ -4,65 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Innovation City | RICH demo</title>
-<link rel="icon" href="../assets/rich-logo.svg" type="image/svg+xml">
+<title>Innovation City performance dashboard</title>
+<meta name="claude:search" content="An interactive marketing performance dashboard demo for Innovation City, with seven tabs covering overview, paid ads, lead quality, social and video, SEO, landing pages and tracking. Animated charts, sortable tables, a month picker and a guided tour explain each section. Dark indigo design with a teal to purple gradient. All figures are sample data.">
+<link rel="icon" href="assets/ic-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root { --blue:#0083BE; --ink:#0F1B24; --muted:#5B6B78; --line:#E3E8EC; --bg:#F6F8FA; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; display:flex; flex-direction:column; }
-  header { background:#fff; border-bottom:1px solid var(--line); }
-  .bar { max-width:1200px; margin:0 auto; padding:18px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .bar img { height:30px; width:auto; display:block; }
-  .tag { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); border:1px solid var(--blue); border-radius:999px; padding:5px 12px; }
-  .hero { max-width:1200px; width:100%; margin:0 auto; padding:56px 28px 28px; }
-  .eyebrow { font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:12px; }
-  h1 { font-size:clamp(34px, 5vw, 56px); font-weight:700; letter-spacing:-.02em; line-height:1.05; }
-  .lede { margin-top:16px; max-width:640px; font-size:18px; line-height:1.55; color:var(--muted); }
-  main { flex:1; max-width:1200px; width:100%; margin:0 auto; padding:12px 28px 56px; }
-  /* DASHBOARD PLACEHOLDER: replace this section (or this whole file) with the demo dashboard */
-  #dashboard { background:#fff; border:2px dashed #B9D9EA; border-radius:16px; min-height:460px; display:grid; place-items:center; text-align:center; padding:40px; }
-  #dashboard .icon { width:56px; height:56px; border-radius:14px; background:rgba(0,131,190,.1); display:grid; place-items:center; margin:0 auto 18px; }
-  #dashboard .icon span { display:block; width:24px; height:24px; border:3px solid var(--blue); border-radius:5px; position:relative; }
-  #dashboard .icon span::after { content:""; position:absolute; left:3px; right:3px; bottom:4px; height:8px; background:linear-gradient(90deg,var(--blue) 0 25%,transparent 25% 37%,var(--blue) 37% 62%,transparent 62% 75%,var(--blue) 75%); }
-  #dashboard h2 { font-size:22px; font-weight:600; }
-  #dashboard p { margin-top:8px; color:var(--muted); font-size:15px; line-height:1.5; max-width:460px; }
-  footer { border-top:1px solid var(--line); background:#fff; }
-  footer .bar { padding:16px 28px; font-size:13px; color:var(--muted); }
-  @media (max-width:600px) { .bar { padding:14px 18px; } .hero { padding:36px 18px 20px; } main { padding:8px 18px 40px; } .tag { display:none; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div class="bar">
-    <img src="../assets/rich-logo.svg" alt="RICH">
-    <span class="tag">Private demo</span>
+<div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#overview" aria-label="Innovation City performance, overview">
+      <img src="assets/ic-logo.svg" alt="Innovation City" width="173" height="37">
+      <span class="brand-sub">Performance</span>
+    </a>
+    <div class="controls" id="controls">
+      <span class="pill" id="sample-pill" title="Every figure on this page is made up for the demo">Sample data</span>
+      <label class="month" for="month">
+        <span>Month</span>
+        <select id="month"></select>
+      </label>
+      <button class="btn line" id="tour-btn" type="button">Take the tour</button>
+    </div>
   </div>
+  <nav class="wrap tabs scroll" id="tabs" aria-label="Dashboard sections"></nav>
 </header>
 
-<section class="hero">
-  <p class="eyebrow">RFP demo</p>
-  <h1>Innovation City</h1>
-  <p class="lede">A working preview of the dashboard RICH proposes for Innovation City, prepared for this RFP.</p>
-</section>
+<div class="focus-bar wrap" id="focus-bar" hidden>
+  <span>Showing <b id="focus-name"></b> across every page.</span>
+  <button class="btn ghost sm" id="focus-clear" type="button">Show all platforms</button>
+</div>
 
-<main>
-  <section id="dashboard" aria-label="Demo dashboard">
-    <div>
-      <div class="icon"><span></span></div>
-      <h2>The demo dashboard will appear here</h2>
-      <p>We're putting the finishing touches to it. Check back shortly.</p>
-    </div>
-  </section>
-</main>
+<main class="wrap" id="main"></main>
 
-<footer>
-  <div class="bar">
-    <span>Prepared by RICH. Confidential and for evaluation only.</span>
-    <span>therichagency.com</span>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="defs" id="defs"><b>CPL</b> media spend divided by leads. <b>CPO</b> media spend divided by Salesforce opportunities. <b>CAC</b> media spend divided by licences issued. All figures are illustrative, in AED.</p>
+    <a class="powered" href="https://therichagency.com" target="_blank" rel="noopener">
+      <span>Powered by</span>
+      <img src="assets/rich-logo.svg" alt="Rich Marketing" width="54" height="19">
+    </a>
   </div>
 </footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<div class="tour" id="tour" hidden>
+  <div class="spot" id="spot"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="tour-head">
+      <span class="tour-chapter" id="tour-chapter"></span>
+      <button class="x" id="tour-close" type="button" aria-label="Close the tour">&times;</button>
+    </div>
+    <h3 id="tour-title"></h3>
+    <p id="tour-body"></p>
+    <p class="tour-why" id="tour-why"></p>
+    <div class="tour-progress"><i id="tour-bar"></i></div>
+    <div class="tour-foot">
+      <span id="tour-count"></span>
+      <div>
+        <button class="btn ghost sm" id="tour-prev" type="button">Back</button>
+        <button class="btn teal sm" id="tour-next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="welcome" id="welcome" hidden>
+  <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <span class="eyebrow light">RFP demo dashboard</span>
+    <img class="wordmark" src="assets/ic-wordmark.svg" alt="Innovation City" width="216" height="54">
+    <h2 id="welcome-title">Your marketing, from first impression to <span class="g">licence issued</span></h2>
+    <p>This is a working demo of the performance dashboard we would run for Innovation City. Every page follows one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.</p>
+    <p class="small">All figures are sample data for the demo. Switch the month, click any platform name to follow it across pages, sort any table, and hover a chart for the detail.</p>
+    <div class="welcome-actions">
+      <button class="btn teal" id="welcome-tour" type="button">Show me round</button>
+      <button class="btn ghost dark" id="welcome-skip" type="button">Explore on my own</button>
+    </div>
+    <div class="welcome-chapters" id="welcome-chapters"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
