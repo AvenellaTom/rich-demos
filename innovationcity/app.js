@@ -524,7 +524,7 @@
   /* ---------- tour ---------- */
   const W = 'Why it matters for Innovation City: ';
   const STEPS = [
-    { tab: 'overview', intro: true, ch: 'Welcome', t: 'Your marketing, from first impression to licence issued', b: 'This is a working demo of the performance dashboard we would run for Innovation City. Every page answers one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.', why: 'All figures are sample data. Take the guided tour, or jump straight to a section below.' },
+    { tab: 'overview', intro: true, ch: 'Welcome', t: 'Your marketing, from first impression to licence issued', acc: 'licence issued', b: 'This is a working demo of the performance dashboard we would run for Innovation City. Every page answers one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.', why: 'All figures are sample data. Take the guided tour, or jump straight to a section below.' },
     { tab: 'overview', el: '#controls', ch: 'Getting around', t: 'Pick the month', b: 'Every page follows the month you choose here. Numbers count up, charts redraw and each change is measured against the month before.', why: 'The demo runs January to June 2027. The tag on the left is a reminder that every figure on this page is sample data.' },
     { tab: 'overview', el: '#tabs', ch: 'Getting around', t: 'Seven pages, one story', b: 'Overview gives the headline. Paid ads, lead quality, social and video, SEO and landing pages show what drives it. Tracking proves the numbers can be trusted.', why: 'Click any platform name, on any page, to follow that platform through every chart and table.' },
     { tab: 'overview', el: '#overview-head', ch: 'Overview', t: 'The finding comes first', b: 'Each page opens with one sentence that says what happened, written from the data, not a title. Here it is the fall in cost per Salesforce opportunity since January.', why: W + 'leadership sees the answer in five seconds, before reading a single chart.' },
@@ -597,7 +597,7 @@
       const s = STEPS[this.i];
       if (s.tab !== st.tab) go(s.tab);
       $('#tour-chapter').textContent = s.ch;
-      $('#tour-title').textContent = s.t;
+      $('#tour-title').innerHTML = s.acc ? esc(s.t).replace(esc(s.acc), `<span class="g">${esc(s.acc)}</span>`) : esc(s.t);
       $('#tour-body').textContent = s.b;
       const why = $('#tour-why');
       why.innerHTML = s.why.startsWith(W) ? `<b>Why it matters for Innovation City:</b> ${esc(s.why.slice(W.length))}` : esc(s.why);

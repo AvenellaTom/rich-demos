@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -54,7 +54,11 @@
 <div class="tour" id="tour" hidden>
   <div class="spot" id="spot"></div>
   <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
-    <img class="tour-mark" id="tour-mark" src="assets/ic-wordmark.svg" alt="Innovation City" width="216" height="54">
+    <div class="tour-band" id="tour-mark">
+      <i></i><i></i><i></i>
+      <img src="assets/ic-logo.svg" alt="Innovation City" width="260" height="56">
+      <span class="eyebrow">Performance dashboard demo</span>
+    </div>
     <div class="tour-head">
       <span class="tour-chapter" id="tour-chapter"></span>
       <button class="x" id="tour-close" type="button" aria-label="Close the tour">&times;</button>
@@ -75,7 +79,7 @@
   </div>
 </div>
 
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

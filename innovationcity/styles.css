@@ -273,14 +273,31 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 @container (max-width:420px){.stack.wide tr{grid-template-columns:minmax(0,1fr)}}
 
 /* tour intro */
-.tour-mark{width:200px;height:auto;margin:10px 0 14px}
-.tour-card.intro{width:min(560px,calc(100vw - 24px));padding:28px 28px 20px}
-.tour-card.intro h3{font-size:clamp(20px,3vw,25px);line-height:1.18;margin-top:12px}
-.tour-card.intro p{font-size:15px}
-.tour-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tour-band{display:none}
+.tour-card.intro{width:min(580px,calc(100vw - 24px));padding:0 0 20px;overflow:hidden;text-align:center}
+.tour-card.intro::before{z-index:2}
+.tour-card.intro .tour-band{display:grid;justify-items:center;gap:16px;position:relative;overflow:hidden;padding:40px 24px 30px;
+  background:radial-gradient(420px 220px at 50% 0%,rgba(111,204,222,.22),transparent 70%),linear-gradient(180deg,#062D63 0%,#031739 55%,#070D0F 100%)}
+.tour-band img{position:relative;width:min(280px,70%);height:auto}
+.tour-band .eyebrow{position:relative;margin:0}
+.tour-band i{position:absolute;display:block;background:#12262B;opacity:.7}
+.tour-band i:nth-child(1){width:64px;height:64px;left:-14px;bottom:18px}
+.tour-band i:nth-child(2){width:40px;height:40px;right:44px;top:26px;background:#1A353B;opacity:.55}
+.tour-band i:nth-child(3){width:84px;height:84px;right:-22px;bottom:-26px}
+.tour-card.intro .tour-head{display:none}
+.tour-card.intro h3{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:22px 28px 10px}
+.tour-card.intro p{font-size:15px;margin-left:28px;margin-right:28px}
+.tour-card.intro .tour-why{margin:4px 28px 10px}
+.tour-card.intro .x{color:#fff;z-index:3}
+.tour-card.intro .x:hover{background:rgba(255,255,255,.12)}
+.tour-card.intro .tour-progress{display:none}
+.tour-card.intro .tour-foot{flex-direction:column-reverse;gap:10px;padding:6px 28px 0}
+.tour-card.intro .tour-foot div{justify-content:center}
+.tour-card.intro #tour-next{min-width:180px}
+.tour-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 28px 14px}
 .tour-chips button{border:0;background:#F2F5F6;border-radius:6px;padding:8px 12px;font-size:12.5px;font-weight:500;cursor:pointer;color:#0A1214;min-height:36px}
 .tour-chips button:hover{background:#EAF7F9;color:#1F5A63}
 .tour-foot div{flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:640px){.tour-card.intro{padding:22px 18px 16px}.tour-mark{width:160px}}
 .tour-card .x{position:absolute;top:10px;right:10px}
 .tour-head{padding-right:36px;min-height:28px}
+@media(max-width:640px){.tour-card.intro .tour-band{padding:32px 18px 22px}.tour-card.intro h3,.tour-card.intro p,.tour-card.intro .tour-why,.tour-chips{margin-left:18px;margin-right:18px}.tour-card.intro .tour-foot{padding:6px 18px 0}}
