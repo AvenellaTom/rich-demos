@@ -243,14 +243,23 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 
 /* tables stack into label/value rows when their panel is narrow */
 .panel .stack td::before{display:none}
-@container (max-width:520px){
-  .stack thead{display:none}
-  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end;white-space:normal}
-  .stack td::before{display:block!important;content:attr(data-l);color:var(--muted);text-align:start;flex:none}
-  .stack td:first-child{font-weight:600;padding-bottom:6px}
-  .stack td:first-child::before{display:none!important}
-  .stack tr.tot td{border-top:0}
+@container (max-width:440px){
+  .stack.n6 thead{display:none}
+  .stack.n6 tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack.n6 td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end;white-space:normal}
+  .stack.n6 td::before{display:block!important;content:attr(data-l);color:var(--muted);text-align:start;flex:none}
+  .stack.n6 td:first-child{font-weight:600;padding-bottom:6px}
+  .stack.n6 td:first-child::before{display:none!important}
+  .stack.n6 tr.tot td{border-top:0}
+}
+@container (max-width:330px){
+  .stack.n3 thead{display:none}
+  .stack.n3 tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack.n3 td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:end;white-space:normal}
+  .stack.n3 td::before{display:block!important;content:attr(data-l);color:var(--muted);text-align:start;flex:none}
+  .stack.n3 td:first-child{font-weight:600;padding-bottom:6px}
+  .stack.n3 td:first-child::before{display:none!important}
+  .stack.n3 tr.tot td{border-top:0}
 }
 @container (max-width:880px){
   .stack.wide thead{display:none}

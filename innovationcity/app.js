@@ -216,7 +216,7 @@
     };
     const body = r.map(row => `<tr${o.pKey && row[o.pKey] ? ` data-p="${esc(row[o.pKey])}"` : ''}${row.hl ? ' class="hl"' : ''}>${cols.map(c => cell(c, row)).join('')}</tr>`).join('');
     const tot = o.total ? `<tr class="tot">${cols.map(c => cell(c, o.total)).join('')}</tr>` : '';
-    return `<table class="${o.stack === false ? '' : 'stack'}${cols.length >= 7 ? ' wide' : ''}"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>`;
+    return `<table class="${o.stack === false ? '' : 'stack'}${cols.length >= 7 ? ' wide' : cols.length <= 3 ? ' n3' : ' n6'}"><thead><tr>${head}</tr></thead><tbody>${body}${tot}</tbody></table>`;
   }
   const cpoCell = v => v === null ? '<span class="muted">None yet</span>' : F.aed(v);
   const tick = t => `<span class="ok">✓ ${esc(t)}</span>`;
