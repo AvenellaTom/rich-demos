@@ -136,7 +136,7 @@
   function drawLine(c) {
     const svg = document.getElementById(c.id);
     if (!svg) return;
-    const W = svg.clientWidth || 320, H = 200, pl = 12, pr = 12, pt = 30, pb = 26;
+    const W = svg.clientWidth || 320, H = Math.max(200, svg.clientHeight || 200), pl = 12, pr = 12, pt = 30, pb = 26;
     const v = c.vals, n = v.length;
     let lo = Math.min(...v), hi = Math.max(...v);
     const span = (hi - lo) || hi * 0.2 || 1;
