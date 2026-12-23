@@ -282,13 +282,14 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 .tour-band .eyebrow{position:relative;margin:0}
 .tour-band i{position:absolute;display:block;background:#12262B;opacity:.7}
 .tour-band i:nth-child(1){width:64px;height:64px;left:-14px;bottom:18px}
-.tour-band i:nth-child(2){width:40px;height:40px;right:44px;top:26px;background:#1A353B;opacity:.55}
+.tour-band i:nth-child(2){width:40px;height:40px;left:56px;top:30px;background:#1A353B;opacity:.55}
 .tour-band i:nth-child(3){width:84px;height:84px;right:-22px;bottom:-26px}
-.tour-card.intro .tour-head{display:none}
+.tour-card.intro .tour-head{position:absolute;top:0;right:0;z-index:3;padding:0;min-height:0}
+.tour-card.intro .tour-chapter{display:none}
 .tour-card.intro h3{font-size:clamp(20px,3vw,26px);line-height:1.15;margin:22px 28px 10px}
 .tour-card.intro p{font-size:15px;margin-left:28px;margin-right:28px}
 .tour-card.intro .tour-why{margin:4px 28px 10px}
-.tour-card.intro .x{color:#fff;z-index:3}
+.tour-card.intro .x{color:#fff;z-index:3;top:12px;right:12px}
 .tour-card.intro .x:hover{background:rgba(255,255,255,.12)}
 .tour-card.intro .tour-progress{display:none}
 .tour-card.intro .tour-foot{flex-direction:column-reverse;gap:10px;padding:6px 28px 0}
