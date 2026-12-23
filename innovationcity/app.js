@@ -122,7 +122,7 @@
 
   function hbars(rows, o = {}) {
     const max = Math.max(...rows.map(r => r.v || 0)) || 1;
-    return `<div class="hb">${rows.map(r => `<div class="row"${r.p ? ` data-p="${esc(r.p)}"` : ''} data-tip="${esc(r.tip || '')}">
+    return `<div class="hb${o.top ? ' top' : ''}">${rows.map(r => `<div class="row"${r.p ? ` data-p="${esc(r.p)}"` : ''} data-tip="${esc(r.tip || '')}">
       <span class="name" title="${esc(r.n)}"${r.ar ? ' dir="rtl"' : ''}>${esc(r.n)}</span>
       <span class="track"><span class="fill ${o.cls || ''}" data-w="${(r.v || 0) / max * 100}"></span></span>
       <span class="val">${r.vt !== undefined ? esc(r.vt) : esc((o.f || F.int)(r.v))}</span></div>`).join('')}</div>`;
@@ -313,7 +313,7 @@
       ])
       + grid(
         panel('lq-status', 'c4', 'Lead status in Salesforce', `${T.leads[m]} leads this month`, donut(status))
-        + panel('lq-disq', 'c4', 'Why leads were disqualified', `${disqTotal} leads. This feeds next week's targeting.`, hbars(D.disq.map((d, i) => ({ n: d[0], v: dq[i], tip: `${d[0]}|${dq[i]} leads` })), { cls: 'alt' }))
+        + panel('lq-disq', 'c4', 'Why leads were disqualified', `${disqTotal} leads. This feeds next week's targeting.`, hbars(D.disq.map((d, i) => ({ n: d[0], v: dq[i], tip: `${d[0]}|${dq[i]} leads` })), { cls: 'alt', top: 1 }))
         + panel('lq-rate', 'c4 md12', 'Lead to opportunity rate', 'All platforms', lineSvg('lc-l2o', l2o.slice(0, m + 1), F.p1, 'teal'))
         + panel('lq-platform', 'c7', 'Quality by platform', 'A low cost per lead can hide a high cost per opportunity', table('t-q', [
           { k: 'p', l: 'Platform' }, { k: 'cpl', l: 'CPL', f: F.aed, n: 1 }, { k: 'q', l: 'Qualified rate', f: F.p0, n: 1 }, { k: 'opps', l: 'Opportunities', f: F.int, n: 1 },
@@ -405,7 +405,7 @@
         { id: 'load', l: 'Page load, mobile', vals: S.load, f: 'sec', good: 'down' },
       ])
       + grid(
-        panel('lp-drop', 'c5', 'Lead form drop-off', 'Visitors left at each step', hbars(drop.map((d, i) => ({ n: d[0], v: d[1], tip: `${d[0]}|${F.int(d[1])}${i ? ', ' + Math.round(d[1] / drop[i - 1][1] * 100) + '% of the step before' : ''}` }))))
+        panel('lp-drop', 'c5', 'Lead form drop-off', 'Visitors left at each step', hbars(drop.map((d, i) => ({ n: d[0], v: d[1], tip: `${d[0]}|${F.int(d[1])}${i ? ', ' + Math.round(d[1] / drop[i - 1][1] * 100) + '% of the step before' : ''}` })), { top: 1 }))
         + panel('lp-pages', 'c7', 'Pages', 'Sorted by leads', table('t-pages', [
           { k: 'u', l: 'Landing page' }, { k: 'v', l: 'Visits', f: F.int, n: 1 }, { k: 'c', l: 'Conversion', f: F.p1, n: 1 }, { k: 'cpl', l: 'CPL', f: F.aed, n: 1 }, { k: 'b', l: 'Bounce', f: F.p0, n: 1 },
         ], D.pages.map(p => ({ ...p, v: p.v * vf, c: p.c * kf, cpl: p.cpl * cf, b: p.b * bf }))))
@@ -413,7 +413,7 @@
           { k: 't', l: 'Test' }, { k: 'b', l: 'Version B' }, { k: 'ch', l: 'Conversion change', n: 1, s: false, f: v => v.startsWith('+') ? `<span class="ok">${esc(v)}</span>` : esc(v) },
           { k: 's', l: 'Status', f: v => v === 'Live' ? tick('Live') : `<span class="run">${esc(v)}</span>` },
         ], D.pagetests))
-        + panel('lp-journey', 'c5', 'User journey', 'Most common routes to a lead', hbars(D.journeys.map(j => ({ n: j[0], v: j[1], vt: j[1] + '% of leads', tip: `${j[0]}|${j[1]}% of leads` }))))
+        + panel('lp-journey', 'c5', 'User journey', 'Most common routes to a lead', hbars(D.journeys.map(j => ({ n: j[0], v: j[1], vt: j[1] + '% of leads', tip: `${j[0]}|${j[1]}% of leads` })), { top: 1 }))
       );
   };
 
