@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <div class="sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -54,6 +54,7 @@
 <div class="tour" id="tour" hidden>
   <div class="spot" id="spot"></div>
   <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <img class="tour-mark" id="tour-mark" src="assets/ic-wordmark.svg" alt="Innovation City" width="216" height="54">
     <div class="tour-head">
       <span class="tour-chapter" id="tour-chapter"></span>
       <button class="x" id="tour-close" type="button" aria-label="Close the tour">&times;</button>
@@ -61,10 +62,12 @@
     <h3 id="tour-title"></h3>
     <p id="tour-body"></p>
     <p class="tour-why" id="tour-why"></p>
+    <div class="tour-chips" id="tour-chips"></div>
     <div class="tour-progress"><i id="tour-bar"></i></div>
     <div class="tour-foot">
       <span id="tour-count"></span>
       <div>
+        <button class="btn ghost sm" id="tour-skip" type="button">Explore on my own</button>
         <button class="btn ghost sm" id="tour-prev" type="button">Back</button>
         <button class="btn teal sm" id="tour-next" type="button">Next</button>
       </div>
@@ -72,22 +75,7 @@
   </div>
 </div>
 
-<div class="welcome" id="welcome" hidden>
-  <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <span class="eyebrow light">RFP demo dashboard</span>
-    <img class="wordmark" src="assets/ic-wordmark.svg" alt="Innovation City" width="216" height="54">
-    <h2 id="welcome-title">Your marketing, from first impression to <span class="g">licence issued</span></h2>
-    <p>This is a working demo of the performance dashboard we would run for Innovation City. Every page follows one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.</p>
-    <p class="small">All figures are sample data for the demo. Switch the month, click any platform name to follow it across pages, sort any table, and hover a chart for the detail.</p>
-    <div class="welcome-actions">
-      <button class="btn teal" id="welcome-tour" type="button">Show me round</button>
-      <button class="btn ghost dark" id="welcome-skip" type="button">Explore on my own</button>
-    </div>
-    <div class="welcome-chapters" id="welcome-chapters"></div>
-  </div>
-</div>
-
-<script src="data.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

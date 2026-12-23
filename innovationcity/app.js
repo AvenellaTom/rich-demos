@@ -174,12 +174,15 @@
     const segs = parts.map((p, i) => {
       const pc = p[1] / tot * 100, off = 25 - acc;
       acc += pc;
-      return `<circle cx="21" cy="21" r="15.915" stroke="${colors[i]}" stroke-dasharray="0 100" data-da="${pc.toFixed(2)} ${(100 - pc).toFixed(2)}" stroke-dashoffset="${off}" data-tip="${esc(p[0] + '|' + F.int(p[1]) + ' leads, ' + Math.round(pc) + '%')}"/>`;
+      return `<circle cx="21" cy="21" r="15.915" stroke="${colors[i]}" stroke-dasharray="0 100" data-da="${Math.max(0, pc - 0.6).toFixed(2)} ${(100 - Math.max(0, pc - 0.6)).toFixed(2)}" stroke-dashoffset="${off}" data-tip="${esc(p[0] + '|' + F.int(p[1]) + ' leads, ' + Math.round(pc) + '%')}"/>`;
     }).join('');
-    return `<div class="donut-wrap"><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Lead status split">${segs}
-      <text x="21" y="20.5" text-anchor="middle" fill="#EEF0FA" style="font:700 7px Montserrat,sans-serif">${F.int(tot)}</text>
-      <text x="21" y="26.5" text-anchor="middle" fill="#A3A8CC" style="font:3px Montserrat,sans-serif">leads</text></svg>
-      <div class="legend">${parts.map((p, i) => `<div><i style="background:${colors[i]}"></i>${esc(p[0])}<b>${F.int(p[1])}</b></div>`).join('')}</div></div>`;
+    const pcs = share(parts.map(p => p[1]), 100);
+    return `<div class="donut-wrap"><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Lead status split">
+      <circle cx="21" cy="21" r="15.915" stroke="rgba(255,255,255,.06)"/>${segs}
+      <text x="21" y="21.2" text-anchor="middle" fill="#F2F6F7" style="font:700 6.4px Montserrat,sans-serif">${F.int(tot)}</text>
+      <text x="21" y="26" text-anchor="middle" fill="#A2B3B8" style="font:500 2.8px Montserrat,sans-serif">leads</text></svg>
+      <div class="legend">${parts.map((p, i) => `<div data-tip="${esc(p[0] + '|' + F.int(p[1]) + ' leads, ' + pcs[i] + '%')}"><i style="background:${colors[i]}"></i><span>${esc(p[0])}</span><b>${F.int(p[1])}</b><em>${pcs[i]}%</em></div>`).join('')}
+      <div class="legend-tot"><span>Total</span><b>${F.int(tot)}</b><em>100%</em></div></div></div>`;
   }
 
   /* tables: cols = {k, l, f, n (numeric), s (sortable)} */
@@ -521,6 +524,7 @@
   /* ---------- tour ---------- */
   const W = 'Why it matters for Innovation City: ';
   const STEPS = [
+    { tab: 'overview', intro: true, ch: 'Welcome', t: 'Your marketing, from first impression to licence issued', b: 'This is a working demo of the performance dashboard we would run for Innovation City. Every page answers one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.', why: 'All figures are sample data. Take the two-minute tour, or jump straight to a section below.' },
     { tab: 'overview', el: '#controls', ch: 'Getting around', t: 'Pick the month', b: 'Every page follows the month you choose here. Numbers count up, charts redraw and each change is measured against the month before.', why: 'The demo runs January to June 2027. The tag on the left is a reminder that every figure on this page is sample data.' },
     { tab: 'overview', el: '#tabs', ch: 'Getting around', t: 'Seven pages, one story', b: 'Overview gives the headline. Paid ads, lead quality, social and video, SEO and landing pages show what drives it. Tracking proves the numbers can be trusted.', why: 'Click any platform name, on any page, to follow that platform through every chart and table.' },
     { tab: 'overview', el: '#overview-head', ch: 'Overview', t: 'The finding comes first', b: 'Each page opens with one sentence that says what happened, written from the data, not a title. Here it is the fall in cost per Salesforce opportunity since January.', why: W + 'leadership sees the answer in five seconds, before reading a single chart.' },
@@ -577,7 +581,6 @@
     on: false, i: 0,
     open(i = 0) {
       this.on = true; this.i = i;
-      $('#welcome').hidden = true;
       $('#tour').hidden = false;
       document.body.style.overflow = '';
       this.show();
@@ -585,6 +588,7 @@
     },
     close() {
       this.on = false;
+      store.set('ic-welcome', '1');
       $('#tour').hidden = true;
       $$('.lit').forEach(e => e.classList.remove('lit'));
       $('#tour-btn').focus();
@@ -597,10 +601,15 @@
       $('#tour-body').textContent = s.b;
       const why = $('#tour-why');
       why.innerHTML = s.why.startsWith(W) ? `<b>Why it matters for Innovation City:</b> ${esc(s.why.slice(W.length))}` : esc(s.why);
-      $('#tour-count').textContent = `${this.i + 1} of ${STEPS.length}`;
-      $('#tour-bar').style.width = ((this.i + 1) / STEPS.length * 100) + '%';
-      $('#tour-prev').disabled = this.i === 0;
-      $('#tour-next').textContent = this.i === STEPS.length - 1 ? 'Finish' : 'Next';
+      $('#tour-prev').hidden = this.i === 0;
+      $('#tour-skip').hidden = !s.intro;
+      $('#tour-mark').hidden = !s.intro;
+      $('#tour-chips').hidden = !s.intro;
+      $('#tour-card').classList.toggle('intro', !!s.intro);
+      $('#tour-count').textContent = s.intro ? `${STEPS.length - 1} short steps` : `${this.i} of ${STEPS.length - 1}`;
+      $('#tour-bar').style.width = (this.i / (STEPS.length - 1) * 100) + '%';
+      $('#tour-next').textContent = s.intro ? 'Start the tour' : this.i === STEPS.length - 1 ? 'Finish' : 'Next';
+      if (s.intro) { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); this.place(); return; }
       const el = $(s.el);
       if (el) {
         const r = el.getBoundingClientRect();
@@ -616,7 +625,14 @@
     },
     place() {
       if (!this.on) return;
-      const s = STEPS[this.i], el = $(s.el), spot = $('#spot'), card = $('#tour-card');
+      const s = STEPS[this.i], spot = $('#spot'), card = $('#tour-card');
+      if (s.intro) {
+        Object.assign(spot.style, { left: innerWidth / 2 + 'px', top: innerHeight / 2 + 'px', width: '0px', height: '0px' });
+        card.style.left = Math.max(12, (innerWidth - card.offsetWidth) / 2) + 'px';
+        card.style.top = Math.max(12, (innerHeight - card.offsetHeight) / 2) + 'px';
+        return;
+      }
+      const el = $(s.el);
       if (!el) return;
       const r = el.getBoundingClientRect(), pad = 8;
       Object.assign(spot.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
@@ -675,7 +691,7 @@
   $('#tour-next').addEventListener('click', () => tour.next());
   $('#tour-prev').addEventListener('click', () => tour.prev());
   $('#tour-close').addEventListener('click', () => tour.close());
-  $('#spot').addEventListener('click', () => tour.close());
+  
   addEventListener('keydown', e => {
     if (!tour.on) return;
     if (e.key === 'Escape') tour.close();
@@ -685,18 +701,15 @@
   addEventListener('resize', () => tour.place());
   addEventListener('scroll', () => tour.place(), { passive: true });
 
-  const welcome = $('#welcome');
-  $('#welcome-chapters').innerHTML = CHAPTERS.filter(c => c !== 'Finish').map(c => `<button type="button" data-ch="${esc(c)}">${esc(c)}</button>`).join('');
-  $('#welcome-chapters').addEventListener('click', e => {
+  $('#tour-chips').innerHTML = CHAPTERS.filter(c => c !== 'Finish' && c !== 'Welcome').map(c => `<button type="button" data-ch="${esc(c)}">${esc(c)}</button>`).join('');
+  $('#tour-chips').addEventListener('click', e => {
     const b = e.target.closest('[data-ch]');
-    if (b) tour.open(STEPS.findIndex(s => s.ch === b.dataset.ch));
+    if (b) { tour.i = STEPS.findIndex(s => s.ch === b.dataset.ch); tour.show(); }
   });
-  $('#welcome-tour').addEventListener('click', () => { store.set('ic-welcome', '1'); tour.open(0); });
-  $('#welcome-skip').addEventListener('click', () => { store.set('ic-welcome', '1'); welcome.hidden = true; $('#tour-btn').focus(); });
-  welcome.addEventListener('keydown', e => { if (e.key === 'Escape') { welcome.hidden = true; } });
+  $('#tour-skip').addEventListener('click', () => tour.close());
 
   /* ---------- start ---------- */
   const start = location.hash.slice(1);
   go(pages[start] ? start : 'overview', false);
-  if (!store.get('ic-welcome')) { welcome.hidden = false; $('#welcome-tour').focus(); }
+  if (!store.get('ic-welcome')) setTimeout(() => tour.open(0), reduce ? 0 : 600);
 }
