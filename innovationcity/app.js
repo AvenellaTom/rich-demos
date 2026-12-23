@@ -122,7 +122,7 @@
 
   function hbars(rows, o = {}) {
     const max = Math.max(...rows.map(r => r.v || 0)) || 1;
-    return `<div class="hb${o.top ? ' top' : ''}">${rows.map(r => `<div class="row"${r.p ? ` data-p="${esc(r.p)}"` : ''} data-tip="${esc(r.tip || '')}">
+    return `<div class="hb${o.top ? ' stk' : ''}">${rows.map(r => `<div class="row"${r.p ? ` data-p="${esc(r.p)}"` : ''} data-tip="${esc(r.tip || '')}">
       <span class="name" title="${esc(r.n)}"${r.ar ? ' dir="rtl"' : ''}>${esc(r.n)}</span>
       <span class="track"><span class="fill ${o.cls || ''}" data-w="${(r.v || 0) / max * 100}"></span></span>
       <span class="val">${r.vt !== undefined ? esc(r.vt) : esc((o.f || F.int)(r.v))}</span></div>`).join('')}</div>`;
@@ -524,7 +524,7 @@
   /* ---------- tour ---------- */
   const W = 'Why it matters for Innovation City: ';
   const STEPS = [
-    { tab: 'overview', intro: true, ch: 'Welcome', t: 'Your marketing, from first impression to licence issued', b: 'This is a working demo of the performance dashboard we would run for Innovation City. Every page answers one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.', why: 'All figures are sample data. Take the two-minute tour, or jump straight to a section below.' },
+    { tab: 'overview', intro: true, ch: 'Welcome', t: 'Your marketing, from first impression to licence issued', b: 'This is a working demo of the performance dashboard we would run for Innovation City. Every page answers one question: which spend turns into Salesforce opportunities and licences, and what we change next because of it.', why: 'All figures are sample data. Take the guided tour, or jump straight to a section below.' },
     { tab: 'overview', el: '#controls', ch: 'Getting around', t: 'Pick the month', b: 'Every page follows the month you choose here. Numbers count up, charts redraw and each change is measured against the month before.', why: 'The demo runs January to June 2027. The tag on the left is a reminder that every figure on this page is sample data.' },
     { tab: 'overview', el: '#tabs', ch: 'Getting around', t: 'Seven pages, one story', b: 'Overview gives the headline. Paid ads, lead quality, social and video, SEO and landing pages show what drives it. Tracking proves the numbers can be trusted.', why: 'Click any platform name, on any page, to follow that platform through every chart and table.' },
     { tab: 'overview', el: '#overview-head', ch: 'Overview', t: 'The finding comes first', b: 'Each page opens with one sentence that says what happened, written from the data, not a title. Here it is the fall in cost per Salesforce opportunity since January.', why: W + 'leadership sees the answer in five seconds, before reading a single chart.' },
